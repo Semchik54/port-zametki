@@ -36,7 +36,7 @@ const babelOptions = (extraPresets = []) => ({
 const plugins = (isDev, shouldAnalyze) => {
   const base = [
     new HTMLWebpackPlugin({
-      template: './index.html',
+      template: path.resolve(__dirname, 'index.html'),
       inject: 'body',
       minify: isDev ? false : { collapseWhitespace: true },
     }),
@@ -80,10 +80,10 @@ module.exports = (env = {}, argv) => {
   const shouldAnalyze = Boolean(env.analyze)
 
   return {
-    context: path.resolve(__dirname, 'src'),
+    context: path.resolve(__dirname),
     mode: isDev ? 'development' : 'production',
     entry: {
-      main: ['./index.js'],
+      main: ['./src/index.js'],
     },
     output: {
       filename: '[name].[contenthash].js',
