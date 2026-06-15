@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body class="page">
+  <div class="page__wrapper">
+
+    <header class="page__header header">
+        <img class="header__logo" src="assets/logo.jpg" alt="logo">
+        <h1 class="header__title">Мои заметки</h1>
+        <button class="header__login-btn" type="button" aria-haspopup="dialog" aria-controls="auth-modal">Войти</button>
+    </header>
+
+    <div class="auth-modal" id="auth-modal" aria-hidden="true">
+        <div class="auth-modal__overlay" data-auth-close></div>
+        <div class="auth-modal__content" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+            <button class="auth-modal__close" type="button" aria-label="Закрыть" data-auth-close>&times;</button>
+            <h2 class="auth-modal__title" id="auth-modal-title">Вход в аккаунт</h2>
+            <p class="auth-modal__text">Войдите или зарегистрируйтесь</p>
+            <form class="auth-modal__form" id="auth-form">
+                <label class="auth-modal__label" for="auth-email">Email</label>
+                <input class="auth-modal__input" id="auth-email" type="email" name="email" placeholder="example@mail.com" required>
+                <label class="auth-modal__label" for="auth-password">Пароль</label>
+                <input class="auth-modal__input" id="auth-password" type="password" name="password" placeholder="Минимум 6 символов" minlength="6" required>
+                <p class="auth-modal__error" id="auth-error" aria-live="polite"></p>
+                <button class="auth-modal__submit" id="auth-submit" type="submit">Войти</button>
+            </form>
+            <button class="auth-modal__toggle" id="auth-toggle-mode" type="button">Нет аккаунта? Зарегистрироваться</button>
+            <p class="auth-modal__divider">или</p>
+            <div class="auth-modal__actions">
+                <button class="auth-modal__btn auth-modal__btn--github" type="button">
+                    Войти через GitHub
+                </button>
+                <button class="auth-modal__btn auth-modal__btn--google" type="button">
+                    Войти через Google
+                </button>
+            </div>
+            <button class="auth-modal__logout" id="auth-logout" type="button">Выйти из аккаунта</button>
+        </div>
+    </div>
+
+    <main class="paig__main main">
+
+        <div class="main__wrapper">
+
+            <nav class="main__note-nav note-nav">
+                <button class="note-nav__button note-nav__button--active new-note-btn" aria-controls="main__new-note-wraper">Новая заметка</button>
+                <button class="note-nav__button archive-notes-btn" aria-controls="main__archive-wraper">Все заметки</button>
+            </nav>
+
+            <div class="main__panels">
+            
+            <section class="main__new-note new-note">
+
+                <div class="main__new-note-wraper main__new-note-wraper--active" id="main__new-note-wraper">
+                    <label class="new-note__label" for="note">Новая заметка</label>
+                    <textarea class="new-note__textarea" id="note" placeholder="Введите заметку"></textarea>
+                    <button class="new-note__button" id="addNote">
+                        <img class="main__button-icon" src="assets/button-img.jpg" alt="plus"> 
+                        <span class="main__button-text">Добавить заметку</span></button>
+                    <ul class="main__list main__list--new" id="notes">
+                        <template class="main__item-tempale-new">
+                            <li class="main__list-item main__list-item--new">
+                                <p class="main__item-text"></p>
+                                <div class="main__item-btn-wraper">
+                                    <button class="main__item-complete" title="Задача выполнена"><div class="main__img-complete"></div></button>
+                                    <button class="main__item-delete" title="Удалить задачу"><div class="main__img-delete"></div></button>
+                                </div>   
+                            </li>
+                        </template>
+                        <li class="main__list-item main__list-item--first">
+                            <p class="main__item-text"> Здесь будут ваши заметки</p>
+                            <div class="main__item-btn-wraper">
+                            </div>   
+                        </li>
+                        <div class="main__cheker-overflow" aria-hidden="true"></div>
+                    </ul>
+                    <button class="main__list-expand">
+                        <img class="main__button-icon" src="assets/button-img.jpg" alt="plus"> 
+                        <span class="main__button-text">Все заметки</span></button>
+                </div>
+
+            </section>
+
+            <section class="main__archive-note arcive">
+
+                <div class="main__archive-wraper" id="main__archive-wraper">
+                    <h2 class="main__archive-title">Все заметки</h2>
+                    <ul class="main__list main__list--archive" id="archive-notes">
+                        <template class="main__item-tempale-archive">
+                            <li class="main__list-item main__list-item--archive">
+                                <p class="main__item-text"></p>
+                                <div class="main__item-btn-wraper">
+                                    <span class="main__item-status"></span>
+                                </div>
+                            </li>
+                        </template>
+                        <li class="main__list-item main__list-item--first">
+                            <p class="main__item-text">Здесь будут архивные заметки</p>
+                            <div class="main__item-btn-wraper">
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="page__footer footer">
+        <div>
+            <p>&copy; Мои заметки</p>
+            <ul class="footer__nav">
+                <li><a href="#" class="footer__link">Главная</a></li>
+                <li><a href="#" class="footer__link">О нас</a></li>
+                <li><a href="#" class="footer__link">Контакты</a></li>
+            </ul>
+        </div>
+    </footer>
+
+  </div>
+</body>
+</html>

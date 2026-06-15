@@ -1,0 +1,21 @@
+@use 'panel';
+
+.main__archive-note,
+.arcive {
+  width: 100%;
+}
+
+.main__archive-wraper {
+  @include panel.note-panel;
+
+  .main__archive-title {
+    width: 100%;
+    margin-bottom: 3cqi;
+    padding-bottom: 12px;
+    font-size: 30px;
+    font-weight: 400;
+    text-align: center;
+    color: var(--text-primary);
+    letter-spacing: 0.05em;
+  }
+}

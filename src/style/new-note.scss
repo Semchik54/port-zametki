@@ -1,0 +1,51 @@
+@use 'panel';
+
+.new-note,
+.main__new-note {
+  width: 100%;
+}
+
+.main__new-note-wraper {
+  @include panel.note-panel;
+
+  .new-note__label {
+    margin-bottom: 3cqi;
+    font-size: 30px;
+  }
+
+  .new-note__textarea {
+    width: 100%;
+    height: 10%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 5px solid var(--border-primary);
+    background-color: var(--input-primary);
+    color: var(--text-primary);
+    resize: vertical;
+  }
+
+  .new-note__button {
+    width: 20%;
+    height: 10%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 5px solid var(--border-primary);
+    background-color: var(--input-primary);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    transition: transform 0.3s ease-in-out;
+    margin-bottom: 2cqi;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--text-primary);
+      transform: scale(1.2);
+    }
+
+    &:active {
+      transform: scale(0.8);
+    }
+  }
+}

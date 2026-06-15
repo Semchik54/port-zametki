@@ -1,0 +1,11 @@
+.main {
+  padding: 20px;
+  background-color: var(--color-primary);
+  color: var(--text-primary);
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+}

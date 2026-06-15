@@ -1,0 +1,33 @@
+.footer,
+.page__footer {
+  height: 8vh;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: var(--color-primary);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer__nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.footer__link {
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.3s ease-in-out;
+
+  &:hover {
+    color: var(--border-primary);
+  }
+}
